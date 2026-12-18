@@ -60,7 +60,7 @@ Deployment platformu için repository içinde `vercel.json` veya eşdeğer bir m
 
 ### Constraints and assumptions
 
-- **Platform/runtime**: Next.js 15.5.25 App Router, Turbopack, React 19.1, TypeScript 5.9, Node.js (sürüm `engines` ile sabitlenmemiş; `README.md` "Node.js 18+" der). Postgres 17 (`supabase/config.toml`).
+- **Platform/runtime**: Next.js 15.5.25 App Router, Turbopack, React 19.1, TypeScript 5.9, Node.js 24.x (`package.json` `engines` ile sabitli). Postgres 17 (`supabase/config.toml`).
 - **Legacy/migration**: Migration zinciri append-only ve düzeltmeler için yeni dosya ekleniyor (örn. `20250908152055_migration.sql` kendinden önceki tekillik kısıtını düşürmüş, `20260918121034_restore_cafes_slug_unique.sql` geri getirmiş). `types/db.ts` üretilen ama commit'lenen bir dosya olduğu için elle yazılan migration'larda sürüklenme riski taşır.
 - **Performance/reliability**: Redis erişilemezse önbellek çağrıları sessizce yutulur (`lib/redis.ts`), oran sınırlama ise **fail-open** davranır (`lib/rate-limiter-redis.ts`). İkisi de bilinçli tasarım kararı.
 - **Security/privacy**: Servis rol anahtarı (service-role key) kod tabanında yoktur; tüm Supabase istemcileri anon key kullanır. GDPR ihraç/silme uçları mevcut (`app/api/gdpr/`).

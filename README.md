@@ -6,7 +6,7 @@ Manageable, multi-use QR Menu SaaS platform.
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js 18+**: Runtime environment
+- **Node.js 24.x**: Runtime environment (pinned in `package.json` `engines`)
 - **Supabase Account**: For database and authentication
 - **Cloudflare Turnstile Account** (optional): For CAPTCHA functionality
 
